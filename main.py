@@ -1,6 +1,6 @@
-def main():
-    print("Hello from something!")
+from fastapi import FastAPI 
+from backend.routes.contract import router as contract_router
 
+app = FastAPI() 
 
-if __name__ == "__main__":
-    main()
+app.include_router(contract_router)
