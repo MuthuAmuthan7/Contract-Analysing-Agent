@@ -70,5 +70,4 @@ class EmbeddingService:
 
         return ids
     
-if __name__ == "__main__" : 
-    EmbeddingService()
+
