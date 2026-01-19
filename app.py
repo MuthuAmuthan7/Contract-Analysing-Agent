@@ -9,6 +9,16 @@ st.set_page_config(
 
 st.title("Contract Analyser")
 
+model_name = st.sidebar.selectbox(
+    "Which model you like to use?" , 
+    ("Default" , "gemini-2.5-flash-lite" , "gemini-2.5-pro" )
+)
+
+api_key = st.sidebar.text_input(
+    "Enter your API Key" , 
+)
+
+
 contract = st.file_uploader("Upload the Contract", type=["pdf", "docx"])
 
 def read_pdf(file): 
