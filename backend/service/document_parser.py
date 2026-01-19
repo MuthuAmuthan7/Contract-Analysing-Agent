@@ -7,7 +7,6 @@ class DocumentService:
         self.file_path = file_path
     def load_contract(self) -> list[Document]:
         path = Path(self.file_path)
-
         if path.suffix == ".pdf":
             loader = PyPDFLoader(self.file_path)
         elif path.suffix in [".docx", ".doc"]:
@@ -18,3 +17,4 @@ class DocumentService:
         documents = loader.load()
 
         return documents
+    
