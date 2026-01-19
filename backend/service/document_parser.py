@@ -1,15 +1,17 @@
-from langchain_core.document_loaders import PyPDFLoader, Docx2txtLoader
+from langchain_community.document_loaders import PyPDFLoader, Docx2txtLoader
 from langchain_core.documents import Document
 from pathlib import Path
 
 class DocumentService:
-    def load_contract(self, file_path: str) -> list[Document]:
-        path = Path(file_path)
+    def __init__(self , file_path : str) : 
+        self.file_path = file_path
+    def load_contract(self) -> list[Document]:
+        path = Path(self.file_path)
 
         if path.suffix == ".pdf":
-            loader = PyPDFLoader(file_path)
+            loader = PyPDFLoader(self.file_path)
         elif path.suffix in [".docx", ".doc"]:
-            loader = Docx2txtLoader(file_path)
+            loader = Docx2txtLoader(self.file_path)
         else:
             raise ValueError("Unsupported file type")
 
