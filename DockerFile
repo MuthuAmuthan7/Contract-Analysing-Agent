@@ -1,0 +1,25 @@
+# Multi-stage build for Contract Analyzer Agent
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy project files
+COPY pyproject.toml .
+COPY . .
+
+# Install Python dependencies
+RUN pip install -r requirements.txt .
+
+# Expose ports for FastAPI and Streamlit
+EXPOSE 8000 8501
+
+# Default to FastAPI backend
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# To run Streamlit frontend instead, override CMD with:
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
